@@ -1,0 +1,7 @@
+<!-- Exemplo de produto com botão de carrinho -->
+<div class="produto">
+    <img src="transferir (3).jpg">
+    <h3>Camisa Mangas Pesponto</h3>
+    <p>R$ 249,00</p>
+    <button onclick="adicionarCarrinho('Camisa Mangas Pesponto')">Adicionar ao Carrinho</button>
+</div>

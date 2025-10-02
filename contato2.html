@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - BY SOFY</title>
+    <style>
+        body {
+            background: #fff0f6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .contato-container {
+            max-width: 400px;
+            margin: 80px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #f8bbd0;
+            padding: 36px 28px 28px 28px;
+        }
+        h1 {
+            color: #e75480;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        label {
+            color: #e75480;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #f8bbd0;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-size: 1em;
+            background: #fff8fc;
+        }
+        button {
+            background: #e75480;
+            color: #fff;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #d13b6b;
+        }
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #e75480;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .voltar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="contato-container">
+        <h1>Fale Conosco</h1>
+        <form onsubmit="enviarContato(event)">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+            <button type="submit">Enviar</button>
+        </form>
+        <a href="roupa.html" class="voltar">Voltar para a loja</a>
+    </div>
+    <script>
+        function enviarContato(event) {
+            event.preventDefault();
+            alert('Mensagem enviada! Em breve entraremos em contato.');
+            document.querySelector('form').reset();
+        }
+    </script>
+</body>
+</html>

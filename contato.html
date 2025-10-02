@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+        }
+        .hidden { display: none; }
+        .login-container, .cadastro-container, .contato-container {
+            max-width: 350px;
+            margin: 100px auto 40px auto; /* espaço para o menu fixo */
+            padding: 55px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #eee;
+        }
+        .input-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 4px; }
+        input, textarea { width: 100%; padding: 8px; }
+        button { margin-top: 8px; }
+        .menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #e75480;
+            text-align: center;
+            padding: 18px 0 12px 0;
+            box-shadow: 0 2px 8px #eee;
+            z-index: 1000;
+        }
+        .menu button {
+            margin: 0 8px;
+            padding: 8px 16px;
+            border: none;
+            background: #fff;
+            color: #e75480;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: background 0.2s, color 0.2s;
+        }
+        .menu button:hover {
+            background: #e75480;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <button onclick="mostrarLogin()">Login</button>
+        <button onclick="mostrarCadastro()">Cadastro</button>
+        <button onclick="mostrarContato()">Contato</button>
+    </div>
+
+    <div class="login-container" id="loginForm">
+        <h1>Login</h1>
+        <div class="input-group">
+            <label for="username">Usuário:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <div class="cadastro-container hidden" id="cadastroForm">
+        <h1>Cadastro</h1>
+        <div class="input-group">
+            <label for="novo-usuario">Usuário:</label>
+            <input type="text" id="novo-usuario" name="novo-usuario" required>
+        </div>
+        <div class="input-group">
+            <label for="novo-email">E-mail:</label>
+            <input type="email" id="novo-email" name="novo-email" required>
+        </div>
+        <div class="input-group">
+            <label for="nova-senha">Senha:</label>
+            <input type="password" id="nova-senha" name="nova-senha" required>
+        </div>
+        <button onclick="cadastrarUsuario()" type="button">Cadastrar</button>
+    </div>
+
+    <div class="contato-container hidden" id="contatoForm">
+        <h1>Contato</h1>
+        <div class="input-group">
+            <label for="contato-nome">Nome:</label>
+            <input type="text" id="contato-nome" name="contato-nome" required>
+        </div>
+        <div class="input-group">
+            <label for="contato-email">E-mail:</label>
+            <input type="email" id="contato-email" name="contato-email" required>
+        </div>
+        <div class="input-group">
+            <label for="contato-msg">Mensagem:</label>
+            <textarea id="contato-msg" name="contato-msg" rows="4" required></textarea>
+        </div>
+        <button onclick="enviarContato()" type="button">Enviar</button>
+    </div>
+
+    <script src="login.js"></script>
+    <script>
+        function mostrarLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('cadastroForm').classList.add('hidden');
+            document.getElementById('contatoForm').classList.add('hidden');
+        }
+        function mostrarCadastro() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('cadastroForm').classList.remove('hidden');
+            document.getElementById('contatoForm').classList.add('hidden');
+        }
+        function mostrarContato() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('cadastroForm').classList.add('hidden');
+            document.getElementById('contatoForm').classList.remove('hidden');
+        }
+        function cadastrarUsuario() {
+            alert('Usuário cadastrado com sucesso!');
+            mostrarLogin();
+        }
+        function enviarContato() {
+            alert('Mensagem enviada! Em breve entraremos em contato.');
+            mostrarLogin();
+        }
+    </script>
+</body>
+</html>
